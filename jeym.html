@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Confession Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Intro Page */
+    #introPage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url('bg.jpg');
+      background-size: cover;
+      text-align: center;
+      color: #87CEEB;
+    }
+
+    #introPage h4 {
+      color: #d81b60;
+      font-size: 16vw;
+      margin: 0 0 30px 0;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 5vw;
+      background-color: #f06292;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #c2185b;
+    }
+
+    /* Letter Page */
+    #letterPage {
+      display: none;
+      background-color: #ffe6f0;
+      padding: 40px;
+      color: #660033;
+    }
+
+    #letterPage h1 {
+      text-align: center;
+      color: #cc0066;
+    }
+
+    #letterPage p {
+      font-size: 18px;
+      text-align: center;
+      max-width: 700px;
+      margin: 20px auto;
+      opacity: 1;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    img {
+      display: block;
+      margin: 0 auto 30px auto;
+      width: 200px;
+      border-radius: 15px;
+    }
+
+    .scroll-down {
+      text-align: center;
+      color: #000000;
+      font-size: 14px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(5px);
+      }
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: pink;
+      transform: rotate(45deg);
+      animation: float 4s infinite;
+      opacity: 0.7;
+    
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: pink;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        bottom: 0;
+        left: calc(50% - 10px);
+        opacity: 1;
+      }
+      100% {
+        bottom: 100%;
+        left: calc(50% + 50px);
+        opacity: 0;
+      }
+    }
+
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: #ff66b2;
+      width: 0%;
+      z-index: 999;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div id="progressBar"></div>
+
+  <!-- Intro Page -->
+  <div id="introPage">
+    <h4>WELCOME TO MY CONFESSION AREA</h4>
+    <button onclick="showLetter()">next</button>
+
+    <!-- Floating hearts -->
+    <div class="heart" style="left: 20%; animation-delay: 0s;"></div>
+    <div class="heart" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="heart" style="left: 60%; animation-delay: 2s;"></div>
+    <div class="heart" style="left: 80%; animation-delay: 3s;"></div>
+  </div>
+
+  <!-- Letter Page -->
+  <div id="letterPage">
+    <h1>Hi</h1>
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGE1N2xzbDY1bTI3aXU0NXR2bTV2aHBzYzdhZDRmbHZscjF2OWQ4ZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VbnUQpnihPSIgIXuZv/giphy.gif" alt="Cute gif" />
+
+  <p class="reveal">
+    Before anything else... welcome to this little corner of the internet I made just for you.
+  </p>
+  <p class="reveal">
+    I know this might be unexpected or even a little weird but instead of just saying it out loud, I decided to create this website. Something that might make you smile.
+  </p>
+  <p class="reveal">
+    I just want to say that I like you.
+  </p>
+  <p class="reveal">
+    It started with small things... then suddenly I found myself looking forward to every chance I get to see your photo or hear your voice.
+  </p>
+  <p class="reveal">
+    You probably do not notice it, but you make ordinary days feel lighter. Happier.
+  </p>
+  <p class="reveal">
+    I am not expecting anything. I just wanted to be honest, in the most creative way I know how.
+  </p>
+  <p class="reveal">
+    So yeah… this website? It is not just a site. It is a piece of my heart.
+  </p>
+  <p class="reveal">
+
+  </p>
+
+  <div style="text-align: center;">
+      <button onclick="showIntro()">Back to Main</button>
+  </div>
+    
+  <!-- Hearts -->
+  <div class="heart" style="left: 20%; animation-delay: 0s;"></div>
+  <div class="heart" style="left: 40%; animation-delay: 1s;"></div>
+  <div class="heart" style="left: 60%; animation-delay: 2s;"></div>
+  <div class="heart" style="left: 80%; animation-delay: 3s;"></div>
+
+
+<!-- Scripts -->
+<script>
+  function showLetter() {
+    document.getElementById('introPage').style.display = 'none';
+    document.getElementById('letterPage').style.display = 'block';
+  }
+
+  function showIntro() {
+    document.getElementById('letterPage').style.display = 'none';
+    document.getElementById('introPage').style.display = 'flex';
+  }
+
+  // Reveal effect on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  window.addEventListener('scroll', () => {
+    for (let i = 0; i < reveals.length; i++) {
+      const windowHeight = window.innerHeight;
+      const elementTop = reveals[i].getBoundingClientRect().top;
+      if (elementTop < windowHeight - 50) {
+        reveals[i].classList.add('visible');
+      }
+    }
+  });
+
+  // Scroll progress
+  window.onscroll = function () {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById("progressBar").style.width = scrolled + "%";
+  };
+</script>
+</body> 
+</html>
